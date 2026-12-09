@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discourse-keeper"
+version = "0.1.0"
+description = "Save a Discourse forum as a static, searchable site that works offline"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["discourse", "forum", "archive", "backup", "static-site", "preservation"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: System :: Archiving :: Backup",
+]
+
+[project.scripts]
+discourse-keeper = "discourse_keeper.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/leewonseok123/discourse-keeper"
+
+[tool.setuptools]
+packages = ["discourse_keeper"]
