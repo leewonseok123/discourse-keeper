@@ -1,0 +1,32 @@
+name: Something did not work / 문제가 생겼어요
+description: Tell us what you typed and what the program said. / 무엇을 넣었고 어떤 말이 나왔는지 적어 주세요.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public. Anyone can read what you write here. Never write a password.**
+        **이 글은 누구나 볼 수 있습니다. 비밀번호는 절대 적지 마세요.**
+  - type: input
+    id: typed
+    attributes:
+      label: What did you type or paste? / 무엇을 넣었나요?
+      description: A username or a link. / 닉네임이나 링크
+    validations:
+      required: true
+  - type: textarea
+    id: said
+    attributes:
+      label: What did the program say? / 어떤 말이 나왔나요?
+      description: Copy the words, or add a picture of the window. / 문구를 그대로 적거나 창 그림을 붙여 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Copy details / 오류 내용 복사
+      description: >-
+        If the window had a [Copy details] button, or said the details were copied, paste them here (Ctrl+V).
+        Read them first and remove anything you do not want to share.
+        / 창에 [오류 내용 복사] 단추가 있었거나 복사됐다고 나왔다면 여기에 붙여 넣으세요(Ctrl+V).
+        올리기 전에 한 번 읽고, 보이기 싫은 내용은 지우세요.
+      render: text

@@ -1,28 +1,38 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "discourse-keeper"
-version = "0.1.0"
-description = "Save a Discourse forum as a static, searchable site that works offline"
+name = "forum-keeper"
+dynamic = ["version"]
+description = "Save topics from a Discourse forum on your PC, with replies and pictures, as pages that open offline"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.12"
 dependencies = []
-keywords = ["discourse", "forum", "archive", "backup", "static-site", "preservation"]
+keywords = ["discourse", "forum", "backup", "offline", "war-thunder", "enlisted", "crossout"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "Environment :: Console",
+  "Environment :: Win32 (MS Windows)",
+  "Intended Audience :: End Users/Desktop",
+  "Natural Language :: English",
+  "Natural Language :: Korean",
   "Topic :: Internet :: WWW/HTTP",
   "Topic :: System :: Archiving :: Backup",
 ]
 
-[project.scripts]
-discourse-keeper = "discourse_keeper.cli:main"
+[project.gui-scripts]
+forum-keeper = "forumkeeper.__main__:main"
 
 [project.urls]
 Homepage = "https://github.com/leewonseok123/discourse-keeper"
+Issues = "https://github.com/leewonseok123/discourse-keeper/issues"
 
 [tool.setuptools]
-packages = ["discourse_keeper"]
+packages = ["forumkeeper"]
+
+[tool.setuptools.package-data]
+forumkeeper = ["look/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "forumkeeper.__version__" }
